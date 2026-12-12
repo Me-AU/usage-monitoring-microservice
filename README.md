@@ -1,114 +1,18 @@
-# Usage Monitoring Microservice
+# CloudSnap usage monitoring
 
-This microservice is designed to monitor user usage in terms of data volume for a photo gallery application. It utilizes Node.js as the server-side runtime and MongoDB as the NoSQL database.
+This Express service tracks per-user bandwidth for the [CloudSnap team photo gallery](https://github.com/Me-AU/CloudSnap). MongoDB stores usage totals. Nodemailer handles requests to send alerts.
 
-## Prerequisites
+| Request | Example body | Behavior |
+|---|---|---|
+| `POST /monitor/:userId` | `{"bandwidthBytes":1024}` | Adds bytes to the current server-local day’s total. The first update on a new day starts a fresh total. Negative values return HTTP 400. |
+| `POST /alert/:userId` | `{"email":"example@example.invalid"}` | Attempts to send an alert for a user with recorded usage. Returns HTTP 404 when no usage record exists. The caller decides when to request an alert. |
 
-Before you begin, ensure you have the following installed:
+The alert response acknowledges the request. Mail delivery happens separately and can fail after the acknowledgement.
 
-- [Node.js](https://nodejs.org/)
-- [npm](https://www.npmjs.com/)
-- [MongoDB Atlas Account](https://www.mongodb.com/cloud/atlas) for MongoDB database (replace the connection string in `app.js`)
+## Local setup
 
-## Getting Started
+Install the dependencies with `npm install` and start the service with `node app.js`. The port defaults to 3000 and can be set with `PORT`. Set `MONGO_USERNAME`, `MONGO_PASSWORD`, and `MONGO_DATABASE` for the MongoDB host configured in `app.js`. Set `EMAIL_USER` and `EMAIL_PASS` for the Nodemailer transport. Use environment variables and keep their values out of source control. Using a different MongoDB host requires updating the host in the source.
 
-1. Clone the repository:
+## Verified behavior
 
-   ```bash
-   git clone https://github.com/Me-AU/usage-monitoring-microservice.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd usage-monitoring-microservice
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Update MongoDB connection string:
-
-   Replace `<username>`, `<password>`, `<database>`, and `your_database_name` in `app.js` with your MongoDB Atlas credentials.
-
-5. Run the microservice:
-
-   ```bash
-   node app.js
-   ```
-
-   Use the following if your dependencies are up to date but a deprecation warning arises.
-
-   ```bash
-   node --no-deprecation app.js 
-   ```
-   
-
-   The microservice will be running on `http://localhost:3000`.
-
-## Monitoring User Usage
-
-### API Endpoint
-
-- **URL**: `/monitor/:userId`
-- **Method**: `POST`
-- **Description**: Monitors user usage and updates the usage count. Users need to include the `bandwidthBytes` value in the request body.
-
-### Request Format
-
-**Request URL Example:**
-```http
-POST http://localhost:3000/monitor/123
-```
-
-**Request Body Example:**
-```json
-{
-  "bandwidthBytes": 500
-}
-```
-
-### Important Note
-
-- Ensure that the `bandwidthBytes` field is included in the request body. This is the size of the image uploaded by the user. 
-- Controller/Model sends this request whenever a user uploads an image. Send 0 as its value if you do not want to update this.
-- `bandwidthBytes` should be a non-negative integer representing the amount of bandwidth used in bytes.
-
-## Alerting User on High Bandwidth Usage
-
-### API Endpoint
-
-- **URL**: `/alert/:userId`
-- **Method**: `POST`
-- **Description**: Alerts the user when exceeding a specific bandwidth limit. Users need to include the `email` value in the request body.
-
-### Request Format
-
-**Request URL Example:**
-```http
-POST http://localhost:3000/alert/123
-```
-
-**Request Body Example:**
-```json
-{
-  "email": "stanweer.bese21seecs@seecs.edu.pk"
-}
-
-```
-
-### Note
-
-- Ensure that the `email` field is included in the request body. `email` is the email of the user with high bandwidth usage.
-- Controller/Model sends this request whenever a user uploads an image. This decision is based on value of the `usageCount` key in the response of the `/monitor/:userId` request.
-
-## Contributing
-
-If you'd like to contribute to this project, reach out to me.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Six offline checks used a database stub and mail stub to exercise record creation, same-day updates, daily reset, negative-input handling, missing alert users, and an explicit mail request. A separate stubbed mail failure still received an HTTP 200 response. Live database operations and mail delivery were outside these checks. [Reviewed service code](https://github.com/Me-AU/usage-monitoring-microservice/blob/d7848afa77dd35f9e473ab3b086872813877ba3d/app.js)
