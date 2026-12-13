@@ -1,6 +1,6 @@
 # CloudSnap usage monitoring
 
-I built this Node.js and Express service for the [CloudSnap team photo gallery](https://github.com/Me-AU/CloudSnap). It keeps a daily bandwidth counter in MongoDB and exposes a separate endpoint for requesting email alerts through Nodemailer.
+I co-designed the [CloudSnap photo gallery](https://github.com/Me-AU/CloudSnap) with my teammates. I built this Node.js and Express service so each caller could track usage and decide when to request an alert. It keeps a daily bandwidth counter in MongoDB and exposes a separate endpoint for requesting email alerts through Nodemailer.
 
 **Can the caller tell whether the email arrived?** The alert handler returns HTTP 200 even when the mail transport rejects the message. The offline example below reproduces that behavior without sending email.
 
