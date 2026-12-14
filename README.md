@@ -1,6 +1,6 @@
 # CloudSnap usage monitoring
 
-I built the bandwidth and alert service for [CloudSnap](https://github.com/Me-AU/CloudSnap), a five-service photo gallery I designed with my team. I worked across the integration, from deciding where to count bytes to checking what the caller sees after an email request. The service uses Express and MongoDB for daily totals and Nodemailer for alerts.
+This is the Express service I built for [CloudSnap](https://github.com/Me-AU/CloudSnap), a five-service photo gallery. I designed the accounting and alert workflow with the team, stored daily totals in MongoDB and integrated Nodemailer. The distinction between acknowledging a request and delivering an email matters to the rest of the application.
 
 **Can the caller tell whether the email arrived?** The alert handler returns HTTP 200 even when the mail transport rejects the message. The offline example below reproduces that behavior without sending email.
 
