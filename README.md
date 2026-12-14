@@ -31,7 +31,7 @@ The final line should read `7 checks passed. A mail failure still produced HTTP 
 
 ## Why the responses match
 
-The [alert handler](app.js) starts `sendEmailAlert` for a known user and returns success without waiting for the send result. Consequently, the response describes the request being accepted. A delivery status would need evidence from the mail provider.
+In [app.js](app.js), the route waits for `alertUserOnHighUsage`. That function starts `sendEmailAlert` and returns success before it knows the result. The response therefore tells the caller only that the service accepted the request. Reporting delivery would require separate evidence from the mail provider.
 
 ## Request examples
 
