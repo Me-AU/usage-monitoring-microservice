@@ -1,8 +1,10 @@
 # CloudSnap usage monitoring
 
-A photo gallery needs to know when a user crosses a daily transfer limit and when to reset the counter. I designed the API with the [CloudSnap](https://github.com/Me-AU/CloudSnap) team and built the Express service that records daily totals per user in MongoDB and requests email alerts through Nodemailer.
+When a user uploads a photo just after midnight, which day gets charged for the transfer? I built the Express service that tracks daily bandwidth per user in MongoDB and starts a fresh counter on the first update after the server’s date changes.
 
-**Can the caller tell whether the email arrived?** The alert handler returns HTTP 200 even when the mail transport rejects the message. The offline example below reproduces that behavior without sending email.
+I designed the API with the [CloudSnap](https://github.com/Me-AU/CloudSnap) team. Bandwidth updates and email alerts use separate endpoints.
+
+**What does an alert response guarantee?** The alert handler returns HTTP 200 even when the Nodemailer transport rejects the message. The seven offline checks below reproduce that failure and exercise the counter without sending email.
 
 ## Verified behavior
 
