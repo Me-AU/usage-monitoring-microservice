@@ -1,10 +1,10 @@
 # CloudSnap usage monitoring
 
-When a user uploads a photo just after midnight, which day gets charged for the transfer? I built the Express service that tracks daily bandwidth per user in MongoDB and starts a fresh counter on the first update after the server’s date changes.
+**The alert endpoint returns HTTP 200 even when Nodemailer rejects the message.** I tested successful and rejected handoffs with a fake mail transport. A caller can use that response to acknowledge a request, but it needs separate evidence to confirm delivery.
 
-I designed the API with the [CloudSnap](https://github.com/Me-AU/CloudSnap) team. Bandwidth updates and email alerts use separate endpoints.
+I designed the API with the [CloudSnap](https://github.com/Me-AU/CloudSnap) team and built this Express service. One endpoint records bandwidth per user in MongoDB. The first transfer after the server’s local date changes starts a fresh daily total. A separate endpoint requests an email alert.
 
-**What does an alert response guarantee?** The alert handler returns HTTP 200 even when the Nodemailer transport rejects the message. The seven offline checks below reproduce that failure and exercise the counter without sending email.
+The seven offline checks below exercise the real handlers against a controlled clock and an in-memory collection. They send no email.
 
 ## Verified behavior
 
