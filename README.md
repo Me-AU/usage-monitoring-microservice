@@ -1,6 +1,6 @@
 # CloudSnap usage monitoring
 
-I built the Express service that tracks bandwidth for [CloudSnap](https://github.com/Me-AU/CloudSnap). It stores daily totals per user in MongoDB and sends alert requests through Nodemailer. I designed the API with the gallery team and tested it with both successful and rejected email handoffs.
+A photo gallery needs to know when a user crosses a daily transfer limit and when to reset the counter. I designed the API with the [CloudSnap](https://github.com/Me-AU/CloudSnap) team and built the Express service that records daily totals per user in MongoDB and requests email alerts through Nodemailer.
 
 **Can the caller tell whether the email arrived?** The alert handler returns HTTP 200 even when the mail transport rejects the message. The offline example below reproduces that behavior without sending email.
 
