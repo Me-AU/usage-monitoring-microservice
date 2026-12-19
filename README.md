@@ -1,12 +1,10 @@
-# CloudSnap · Daily bandwidth accounting and email alerts
+# CloudSnap usage monitoring
 
-<a name="cloudsnap-usage-monitoring"></a>
+**The alert endpoint returns HTTP 200 even when Nodemailer rejects the message.** I tested successful and rejected handoffs with a fake mail transport. A caller can use that response to acknowledge a request, but it needs separate evidence to confirm delivery.
 
-I designed the API with the [CloudSnap](https://github.com/Me-AU/CloudSnap) team and built this Express service. It records each user’s bandwidth in MongoDB, starts a fresh total on the first transfer of a new day and accepts requests for email alerts.
+I designed the API with the [CloudSnap](https://github.com/Me-AU/CloudSnap) team and built this Express service. One endpoint records bandwidth per user in MongoDB. The first transfer after the server’s local date changes starts a fresh daily total. A separate endpoint requests an email alert.
 
-**An accepted alert request can still fail at the mail server.** I tested the endpoint with a fake transport. It returned HTTP 200 whether Nodemailer accepted or rejected the message. A client needs a separate signal to confirm delivery.
-
-The seven offline checks exercise the actual handlers with an in-memory collection and a clock I can move across midnight in the server’s time zone. No email leaves the test.
+The seven offline checks below exercise the real handlers against a controlled clock and an in-memory collection. They send no email.
 
 ## Verified behavior
 
