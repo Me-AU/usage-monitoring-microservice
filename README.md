@@ -6,6 +6,8 @@ I developed [CloudSnap](https://github.com/Me-AU/CloudSnap) with my team. For th
 
 The seven offline checks below exercise the real handlers against a controlled clock and an in-memory collection. They send no email.
 
+[Inspect the alert handlers](app.js) · [Read the seven offline checks](check-offline.cjs)
+
 ## Verified behavior
 
 Run this from the current service repository with Node.js 18 or later. The check needs no package installation, credentials, server or network.
