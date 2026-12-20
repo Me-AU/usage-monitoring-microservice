@@ -2,7 +2,7 @@
 
 **The alert endpoint returns HTTP 200 even when Nodemailer rejects the message.** I tested successful and rejected handoffs with a fake mail transport. A caller can use that response to acknowledge a request, but it needs separate evidence to confirm delivery.
 
-I designed the API with the [CloudSnap](https://github.com/Me-AU/CloudSnap) team and built this Express service. One endpoint records bandwidth per user in MongoDB. The first transfer after the server’s local date changes starts a fresh daily total. A separate endpoint requests an email alert.
+I developed [CloudSnap](https://github.com/Me-AU/CloudSnap) with my team. For this Express service, I designed the API with my teammates and tested what the gallery could infer from each response. One endpoint records bandwidth per user in MongoDB. The first transfer after the server’s local date changes starts a fresh daily total. A separate endpoint requests an email alert.
 
 The seven offline checks below exercise the real handlers against a controlled clock and an in-memory collection. They send no email.
 
